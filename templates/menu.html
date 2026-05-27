@@ -1,0 +1,45 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="/dashboard">
+            Sistema
+        </a>
+
+        <div class="navbar-nav">
+            <button
+                onclick="history.back()"
+                class="btn btn-secondary me-3"
+            >
+                Voltar
+            </button>
+
+            <a class="nav-link" href="/dashboard">
+                Dashboard
+            </a>
+
+            {% if session['tipo'] == 'admin' %}
+
+            <a class="nav-link" href="/usuarios">
+                Usuários
+            </a>
+
+            <a class="nav-link" href="/cadastrar-usuario">
+                Novo Usuário
+            </a>
+
+            {% endif %}
+
+            <a class="nav-link" href="/noticias">
+                Notícias
+            </a>
+
+            <a class="nav-link text-danger" href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>

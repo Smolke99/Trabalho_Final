@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="container mt-5">
+    {% include 'menu.html' %}
+
+    <h1>
+        Bem vindo {{ usuario }}
+    </h1>
+
+    <hr>
+
+    <div class="d-grid gap-3">
+
+        <a href="/dashboard" class="btn btn-primary">
+            Dashboard
+        </a>
+
+        {% if tipo == 'admin' %}
+
+        <a href="/usuarios" class="btn btn-warning">
+            Gerenciar Usuários
+        </a>
+
+        <a href="/cadastrar-usuario" class="btn btn-success">
+            Novo Usuário
+        </a>
+
+        {% endif %}
+
+        <a href="/noticias" class="btn btn-info">
+            Notícias
+        </a>
+
+        <a href="/logout" class="btn btn-danger">
+            Logout
+        </a>
+
+    </div>
+
+</body>
+</html>

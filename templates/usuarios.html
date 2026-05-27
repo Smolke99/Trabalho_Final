@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Usuários</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="container mt-5">
+    {% include 'menu.html' %}
+
+    <h1>Usuários</h1>
+
+    <a href="/cadastrar-usuario" class="btn btn-success mb-3">
+        Novo Usuário
+    </a>
+
+    <table class="table">
+
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Tipo</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+
+        {% for usuario in usuarios %}
+
+        <tr>
+
+            <td>{{ usuario.id }}</td>
+            <td>{{ usuario.nome }}</td>
+            <td>{{ usuario.email }}</td>
+            <td>{{ usuario.tipo }}</td>
+
+            <td>
+
+                {% if usuario.ativo == 1 %}
+
+                    <span class="badge bg-success">
+                        Ativo
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-danger">
+                        Desativado
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {% if usuario.ativo == 1 %}
+
+                    <a
+                        href="/desativar-usuario/{{ usuario.id }}"
+                        class="btn btn-danger btn-sm"
+                    >
+                        Desativar
+                    </a>
+
+                {% else %}
+
+                    <a
+                        href="/ativar-usuario/{{ usuario.id }}"
+                        class="btn btn-success btn-sm"
+                    >
+                        Ativar
+                    </a>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

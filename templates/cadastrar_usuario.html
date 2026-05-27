@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Cadastrar Usuário</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="container mt-5">
+    {% include 'menu.html' %}   
+
+    <h1>Novo Usuário</h1>
+
+    <form method="POST">
+
+        <input
+            class="form-control mb-3"
+            type="text"
+            name="nome"
+            placeholder="Nome"
+        >
+
+        <input
+            class="form-control mb-3"
+            type="email"
+            name="email"
+            placeholder="Email"
+        >
+
+        <input
+            class="form-control mb-3"
+            type="password"
+            name="senha"
+            placeholder="Senha"
+        >
+
+        <select
+            class="form-control mb-3"
+            name="tipo"
+        >
+
+            <option value="comum">
+                Usuário Comum
+            </option>
+
+            <option value="admin">
+                Administrador
+            </option>
+
+        </select>
+
+        <button class="btn btn-success">
+            Salvar
+        </button>
+
+    </form>
+
+</body>
+</html>
